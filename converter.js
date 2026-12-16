@@ -1,2 +1,5 @@
-let value = document.getElementById("userValue")
-alert(value)
+function test() {
+    let value = document.getElementById("userValue").value
+    alert(value)
+    console.log(value)
+}
