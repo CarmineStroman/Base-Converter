@@ -18,10 +18,25 @@
         </header>
         <main>
             <section class="value-input">
-                <form>
-                    <label for="userValue">Input Value:</label>
-                    <input type="text" id="userValue" name="userValue">
-                    <button type="button" onclick="test()">Calculate</button>
+                <form id="decimal">
+                    <label for="decimalValue">Decimal Value:</label>
+                    <input type="text" id="decimalValue" name="decimalValue">
+                    <button type="button" onclick="test('decimalValue')">Calculate</button>
+                </form>
+                <form id="hexadecimal">
+                    <label for="hexValue">Hexadecimal Value:</label>
+                    <input type="text" id="hexValue" name="hexValue">
+                    <button type="button" onclick="test('hexValue')">Calculate</button>
+                </form>
+                <form id="binary">
+                    <label for="binaryValue">Binary Value:</label>
+                    <input type="text" id="binaryValue" name="binaryValue">
+                    <button type="button" onclick="test('binaryValue')">Calculate</button>
+                </form>
+                <form id="octal">
+                    <label for="octalValue">Octal Value:</label>
+                    <input type="text" id="octalValue" name="octalValue">
+                    <button type="button" onclick="test('octalValue')">Calculate</button>
                 </form>
             </section>
         </main>

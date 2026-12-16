@@ -1,5 +1,5 @@
-function test() {
-    let value = document.getElementById("userValue").value
+function test(id) {
+    let value = document.getElementById(id).value
     alert(value)
     console.log(value)
 }
