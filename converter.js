@@ -22,15 +22,23 @@ function addConversions(id, inputBase) {
     switch(inputBase) {
         case "decimal":
             updateField("hexValue", () => convertBase(rawValue, "decimal", "hexadecimal"))
+            updateField("binaryValue", () => convertBase(rawValue, "decimal", "binary"))
+            updateField("octalValue", () => convertBase(rawValue, "decimal", "octal"))
             break
         case "hexadecimal":
+            updateField("decimalValue", () => convertBase(rawValue, "hexadecimal", "decimal"))
             updateField("binaryValue", () => convertBase(rawValue, "hexadecimal", "binary"))
+            updateField("octalValue", () => convertBase(rawValue, "hexadecimal", "octal"))
             break
         case "binary":
             updateField("decimalValue", () => convertBase(rawValue, "binary", "decimal"))
+            updateField("hexValue", () => convertBase(rawValue, "binary", "hexadecimal"))
+            updateField("octalValue", () => convertBase(rawValue, "binary", "octal"))
             break
         case "octal":
             updateField("decimalValue", () => convertBase(rawValue, "octal", "decimal"))
+            updateField("hexValue", () => convertBase(rawValue, "octal", "hexadecimal"))
+            updateField("binaryValue", () => convertBase(rawValue, "octal", "binary"))
             break
     }
 }
