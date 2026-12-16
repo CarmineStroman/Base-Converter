@@ -3,7 +3,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=devicewidth, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Base Convertor</title>
     </head>
     <body>
@@ -16,5 +16,21 @@
                 </p>
             </div>
         </header>
+        <main>
+            <section class="value-input">
+                <form>
+                    <label for="userValue">Input Value:</label>
+                    <input type="text" id="userValue" name="userValue">
+                    <button type="button" onclick="test()">Calculate</button>
+                </form>
+            </section>
+        </main>
+        <script>
+            function test() {
+                let value = document.getElementById("userValue").value
+                alert(value)
+                console.log(value)
+            }
+        </script>
     </body>
 </html>
