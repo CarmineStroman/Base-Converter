@@ -13,6 +13,7 @@ function addConversions(id, inputBase) {
             updateField("hexValue", () => convertToHex(id, "decimal"))
             break
         case "hexadecimal":
+            updateField("binaryValue", () => convertToBinary(id, "hexadecimal"))
             break
         case "binary":
             updateField("decimalValue", () => convertToDecimal(id, "binary"))
@@ -66,6 +67,24 @@ function convertToDecimal(id, type) {
             break
         case "octal":
             result = parseInt(value, 8)
+            break
+    }
+
+    return result
+}
+
+function convertToBinary(id, type) {
+    let value = document.getElementById(id).value
+    let result = 0
+    const digitSequence = []
+
+    switch (type) {
+        case "decimal":
+            break
+        case "hexadecimal":
+            result = parseInt(value, 16).toString(2)
+            break
+        case "octal":
             break
     }
 
