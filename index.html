@@ -1,44 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Base Convertor</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="converter.js" defer></script>
     </head>
     <body>
-        <header class="hero">
-            <div class="hero__text">
-                <h1 class="hero__title">Dynamic Base Converter</h1>
-                <p class="hero__description">
-                    Welcome to the Dynamic Base Converter! Use the box below to enter a box in either decimal, hexadecimal, binary, or octal.<br>
-                    <em>(Please note: You must press the calculate button at least once before new values are dynamically calculated.)</em>
-                </p>
-            </div>
+        <header>
+            <h1>Base Converter</h1>
+            <p>Type in any field. The others update as you type.</p>
         </header>
+
         <main>
-            <section class="value-input">
-                <form id="decimal">
-                    <label for="decimalValue">Decimal Value:</label>
-                    <input type="text" id="decimalValue" name="decimalValue">
-                    <button type="button" onclick="addConversions('decimalValue', 'decimal')">Calculate</button>
-                </form>
-                <form id="hexadecimal">
-                    <label for="hexValue">Hexadecimal Value:</label>
-                    <input type="text" id="hexValue" name="hexValue">
-                    <button type="button" onclick="addConversions('hexValue', 'hexadecimal')">Calculate</button>
-                </form>
-                <form id="binary">
-                    <label for="binaryValue">Binary Value:</label>
-                    <input type="text" id="binaryValue" name="binaryValue">
-                    <button type="button" onclick="addConversions('binaryValue', 'binary')">Calculate</button>
-                </form>
-                <form id="octal">
-                    <label for="octalValue">Octal Value:</label>
-                    <input type="text" id="octalValue" name="octalValue">
-                    <button type="button" onclick="addConversions('octalValue', 'octal')">Calculate</button>
-                </form>
+            <section class="converter" aria-label="Number base converter">
+                <div class="value-input">
+                    <label for="decimalValue">Decimal <span>base 10</span></label>
+                    <input type="text" id="decimalValue" name="decimal" inputmode="numeric" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="value-input">
+                    <label for="hexValue">Hexadecimal <span>base 16</span></label>
+                    <input type="text" id="hexValue" name="hexadecimal" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="value-input">
+                    <label for="binaryValue">Binary <span>base 2</span></label>
+                    <input type="text" id="binaryValue" name="binary" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="binaryHelp">
+                </div>
+
+                <div class="value-input">
+                    <label for="octalValue">Octal <span>base 8</span></label>
+                    <input type="text" id="octalValue" name="octal" inputmode="numeric" autocomplete="off" spellcheck="false">
+                </div>
             </section>
         </main>
-        <script src="converter.js"></script>
     </body>
 </html>

@@ -4,6 +4,20 @@ const RADIX = {
     decimal: 10,
     hexadecimal: 16
 }
+const INPUT_IDS = {
+    binary: "binaryValue",
+    octal: "octalValue",
+    decimal: "decimalValue",
+    hexadecimal: "hexValue"
+}
+
+const inputs = document.querySelectorAll(".converter input")
+
+inputs.forEach(input => {
+    input.addEventListener("input", () => {
+        addConversions(input.id, input.name)
+    })
+})
 
 function convertBase(value, fromBase, toBase) {
     const decimalNumber = parseInt(value, RADIX[fromBase])
@@ -19,32 +33,15 @@ function convertBase(value, fromBase, toBase) {
 function addConversions(id, inputBase) {
     const rawValue = document.getElementById(id).value
 
-    switch(inputBase) {
-        case "decimal":
-            updateField("hexValue", () => convertBase(rawValue, "decimal", "hexadecimal"))
-            updateField("binaryValue", () => convertBase(rawValue, "decimal", "binary"))
-            updateField("octalValue", () => convertBase(rawValue, "decimal", "octal"))
-            break
-        case "hexadecimal":
-            updateField("decimalValue", () => convertBase(rawValue, "hexadecimal", "decimal"))
-            updateField("binaryValue", () => convertBase(rawValue, "hexadecimal", "binary"))
-            updateField("octalValue", () => convertBase(rawValue, "hexadecimal", "octal"))
-            break
-        case "binary":
-            updateField("decimalValue", () => convertBase(rawValue, "binary", "decimal"))
-            updateField("hexValue", () => convertBase(rawValue, "binary", "hexadecimal"))
-            updateField("octalValue", () => convertBase(rawValue, "binary", "octal"))
-            break
-        case "octal":
-            updateField("decimalValue", () => convertBase(rawValue, "octal", "decimal"))
-            updateField("hexValue", () => convertBase(rawValue, "octal", "hexadecimal"))
-            updateField("binaryValue", () => convertBase(rawValue, "octal", "binary"))
-            break
-    }
+    Object.entries(INPUT_IDS).forEach(([base, inputId]) => {
+        if (base === inputBase)
+            return
+
+        updateField(inputId, () => convertBase(rawValue, inputBase, base))
+    })
 }
 
 function updateField(id, converter) {
     const valueField = document.getElementById(id)
-    valueField.value = ''
-    valueField.placeholder = converter()
+    valueField.value = converter()
 }
